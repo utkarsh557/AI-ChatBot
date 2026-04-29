@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Document Chatbot</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <aside class="sidebar">
+        <div class="brand-card">
+          <p class="eyebrow">RAG Portfolio Project</p>
+          <h1>AI Document Chatbot</h1>
+          <p class="lead">
+            Upload one or more PDFs, build a FAISS index, and chat with your
+            documents using FastAPI, LangChain, and Gemini.
+          </p>
+          <div class="pill-row">
+            <span class="pill">FastAPI</span>
+            <span class="pill">LangChain</span>
+            <span class="pill">FAISS</span>
+            <span class="pill">Gemini</span>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Upload PDFs</h2>
+            <span id="uploadStatus" class="status-badge neutral">Waiting</span>
+          </div>
+          <form id="uploadForm" class="upload-form">
+            <label class="file-picker">
+              <input id="pdfInput" type="file" accept=".pdf" multiple />
+              <span id="filePickerLabel">Select one or more PDF files</span>
+            </label>
+            <button type="submit" class="primary-button">Build Document Index</button>
+          </form>
+          <p class="hint">
+            Add your <code>GOOGLE_API_KEY</code> to <code>.env</code> before
+            indexing documents.
+          </p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Uploaded Documents</h2>
+            <span id="docCount" class="status-badge neutral">0 files</span>
+          </div>
+          <ul id="documentList" class="document-list"></ul>
+        </section>
+      </aside>
+
+      <main class="chat-area">
+        <div class="chat-hero">
+          <p class="eyebrow">Ask Anything</p>
+          <h2>Answers grounded in your uploaded files</h2>
+          <p>
+            Try questions like “What is this document about?”, “Summarize page
+            3”, or “List the key action items.”
+          </p>
+        </div>
+
+        <section id="chatLog" class="chat-log">
+          <article class="message assistant">
+            <div class="message-meta">Assistant</div>
+            <div class="message-body">
+              Upload a PDF to create the vector index, then ask a question about
+              the document.
+            </div>
+          </article>
+        </section>
+
+        <form id="chatForm" class="chat-form">
+          <textarea
+            id="questionInput"
+            rows="3"
+            placeholder="Ask a question about the uploaded documents..."
+          ></textarea>
+          <div class="chat-actions">
+            <span id="chatStatus" class="status-badge neutral">Idle</span>
+            <button type="submit" class="primary-button">Send Question</button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
